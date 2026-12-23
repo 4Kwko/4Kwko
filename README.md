@@ -1,63 +1,29 @@
-<img src="assets/banner-pt.svg" width="100%" alt="Vídeo, inglês C2 e automação" />
+<p><img align="top" width="100%" src="assets/board/topo-pt.svg" alt="Placa de circuito azul com o nome João Montagner. Ferramentas com Python, React e IA."><a href="https://github.com/4Kwko/youtube-shorts-poster"><img align="top" width="50%" src="assets/board/signalcut-pt.svg" alt="SignalCut, em desenvolvimento"></a><a href="https://github.com/4Kwko/ai-stream-editor"><img align="top" width="50%" src="assets/board/ai-stream-editor-pt.svg" alt="AI Stream Editor, protótipo"></a><a href="https://github.com/4Kwko/primeprep-chatbot"><img align="top" width="50%" src="assets/board/chatbot-pt.svg" alt="Chatbot Prime Prep, dá para testar sem Instagram"></a><a href="case-studies/whatsapp-purchases.md"><img align="top" width="50%" src="assets/board/gifted-pt.svg" alt="Gifted, protótipo"></a><img align="top" width="100%" src="assets/board/base-pt.svg" alt="Estudando agora: ADS na PUCRS, algoritmos em C e em C++"></p>
 
-<p align="center">
-<a href="https://www.linkedin.com/in/jo%C3%A3o-montagner-704aa92b5/">LinkedIn</a> ·
-<a href="https://www.tiktok.com/@joao.montagner">TikTok</a> ·
-<a href="docs/README.en.md">Read in English</a>
-</p>
+<p align="center"><a href="https://www.linkedin.com/in/jo%C3%A3o-montagner-704aa92b5/">LinkedIn</a> · <a href="docs/README.en.md">Read in English</a></p>
 
-Sou o João. Faço vídeos de humor no TikTok para 145 mil seguidores, dou aula de inglês e crio automações com Python e IA.
+Sou o João, estudante de Análise e Desenvolvimento de Sistemas na PUCRS. Crio ferramentas com Python, React e IA para tirar trabalho repetitivo do caminho.
 
-**Procuro trabalho em Capão da Canoa ou remoto**, com conteúdo, inglês ou automação. Me chama no [LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-montagner-704aa92b5/).
+Quando pego um problema novo, gosto de ver como as pessoas lidam com ele hoje. Depois monto a ferramenta.
 
-Quando pego um problema novo, gosto de ver como as pessoas lidam com ele hoje. Depois monto a ferramenta. Os dois primeiros projetos aqui de baixo nasceram dos vídeos e das lives que eu faço.
+**Procuro trabalho em tecnologia**, em Capão da Canoa ou remoto. Me chama no [LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-montagner-704aa92b5/).
 
-## Projetos
+## O que cada chip faz
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/4Kwko/youtube-shorts-poster"><img src="assets/signalcut.png" width="100%" alt="SignalCut" /></a>
+- **U1 · [SignalCut](https://github.com/4Kwko/youtube-shorts-poster)**: Divide vídeos em clipes verticais com legenda e organiza a fila de publicação. React, Python, FFmpeg e Tauri. Em desenvolvimento.
+- **U2 · [AI Stream Editor](https://github.com/4Kwko/ai-stream-editor)**: Transcreve gravações longas no próprio computador e sugere cortes para revisar. React, Python e Whisper. Protótipo.
+- **U3 · [Chatbot Prime Prep](https://github.com/4Kwko/primeprep-chatbot)**: Atende por menus, cadastra interessados e pausa quando uma pessoa assume. Python. [Dá para testar no terminal](https://github.com/4Kwko/primeprep-chatbot#teste-o-fluxo-sem-instagram).
+- **U4 · [Gifted](case-studies/whatsapp-purchases.md)**: Transforma áudio ou texto do WhatsApp em linha de planilha, com IA. Uma artesã autônoma já usou. Protótipo, código fechado.
 
-Divide vídeos em clipes verticais com legenda e organiza a fila para o YouTube Shorts. Roda no computador.
+Tem também o [site da Prime Prep](https://github.com/4Kwko/primeprep-website), em Next.js, com uma ferramenta que indica o concurso militar certo para cada aluno.
 
-**Em desenvolvimento** · [Código](https://github.com/4Kwko/youtube-shorts-poster) · [Como executar](https://github.com/4Kwko/youtube-shorts-poster#executar)
+## Estudando agora
 
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/4Kwko/ai-stream-editor"><img src="assets/ai-stream-editor.png" width="100%" alt="AI Stream Editor" /></a>
+- **Análise e Desenvolvimento de Sistemas**, na PUCRS, com previsão de conclusão em 2028. Antes cursei 1.040 horas de Ciência da Computação na UFN
+- **Algoritmos** em [C](https://github.com/4Kwko/Leetcodechallenges) e [C++](https://github.com/4Kwko/cpp)
 
-Acompanha um canal da Twitch, transcreve as lives gravadas e sugere cortes para revisar.
+## Com o que trabalho
 
-**Protótipo**, ainda não testado com uma live real · [Código](https://github.com/4Kwko/ai-stream-editor)
+`Python` `TypeScript` `React` `Next.js` `SQL` `FFmpeg` `Whisper` `OpenAI API` `Google Sheets API` `Claude Code` `Codex`
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/4Kwko/primeprep-chatbot"><img src="assets/chatbot-prime-prep.png" width="100%" alt="Chatbot Prime Prep" /></a>
-
-Atende no Instagram por menus, cadastra interessados e pausa quando uma pessoa assume a conversa.
-
-[Código](https://github.com/4Kwko/primeprep-chatbot) · [Testar sem Instagram](https://github.com/4Kwko/primeprep-chatbot#teste-o-fluxo-sem-instagram)
-
-</td>
-<td width="50%" valign="top">
-<a href="case-studies/whatsapp-purchases.md"><img src="assets/gifted.png" width="100%" alt="Gifted" /></a>
-
-Registra compras no Google Sheets a partir de um texto ou áudio mandado no WhatsApp. Uma artesã autônoma já usou.
-
-**Protótipo**, com código fechado · [Como funciona](case-studies/whatsapp-purchases.md)
-
-</td>
-</tr>
-</table>
-
-Também fiz o [site da Prime Prep](https://github.com/4Kwko/primeprep-website), preparatório militar que cofundei e que está em pausa. O site ficou pronto e não chegou a ser publicado.
-
-## Mais sobre mim
-
-- **Uso:** Python, React, TypeScript, SQL, FFmpeg e as APIs da OpenAI, do Google Sheets e do Instagram. Programo com Claude Code e Codex
-- **Inglês:** ECPE (C2) e MET (C1)
-- **Curso:** Análise e Desenvolvimento de Sistemas, na PUCRS
-- **Estudo agora:** algoritmos em [C](https://github.com/4Kwko/Leetcodechallenges) e [C++](https://github.com/4Kwko/cpp)
+<sub>Fora do código, dou aula de inglês (ECPE C2) e tenho um canal no <a href="https://www.tiktok.com/@joao.montagner">TikTok</a>. A placa lá de cima é SVG desenhado por <a href="scripts/board.py">um script em Python</a>, com animação só em CSS.</sub>

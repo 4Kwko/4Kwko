@@ -1,63 +1,29 @@
-<img src="../assets/banner-en.svg" width="100%" alt="Video, C2 English and automation" />
+<p><img align="top" width="100%" src="../assets/board/topo-en.svg" alt="Blue circuit board with the name João Montagner. Tools built with Python, React and AI."><a href="https://github.com/4Kwko/youtube-shorts-poster/blob/main/docs/README.en.md"><img align="top" width="50%" src="../assets/board/signalcut-en.svg" alt="SignalCut, in development"></a><a href="https://github.com/4Kwko/ai-stream-editor/blob/main/docs/README.en.md"><img align="top" width="50%" src="../assets/board/ai-stream-editor-en.svg" alt="AI Stream Editor, prototype"></a><a href="https://github.com/4Kwko/primeprep-chatbot/blob/main/docs/README.en.md"><img align="top" width="50%" src="../assets/board/chatbot-en.svg" alt="Prime Prep Chatbot, runs without Instagram"></a><a href="../case-studies/whatsapp-purchases.md#english"><img align="top" width="50%" src="../assets/board/gifted-en.svg" alt="Gifted, prototype"></a><img align="top" width="100%" src="../assets/board/base-en.svg" alt="Studying now: PUCRS degree, algorithms in C and in C++"></p>
 
-<p align="center">
-<a href="https://www.linkedin.com/in/jo%C3%A3o-montagner-704aa92b5/?locale=en-US">LinkedIn</a> ·
-<a href="https://www.tiktok.com/@joao.montagner">TikTok</a> ·
-<a href="../README.md">Português</a>
-</p>
+<p align="center"><a href="https://www.linkedin.com/in/jo%C3%A3o-montagner-704aa92b5/?locale=en-US">LinkedIn</a> · <a href="../README.md">Português</a></p>
 
-I'm João. I make comedy videos on TikTok for 145,000 followers, teach English and build automations with Python and AI.
+I'm João, a Systems Analysis and Development student at PUCRS, in Brazil. I build tools with Python, React and AI that take repetitive work out of the way.
 
-**I'm looking for work in Capão da Canoa, Brazil, or remote**, in content, English or automation. Message me on [LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-montagner-704aa92b5/?locale=en-US).
+When I take on a new problem, I like to see how people handle it today. Then I build the tool.
 
-When I take on a new problem, I like to see how people handle it today. Then I build the tool. The first two projects below came out of the videos and streams I make.
+**I'm looking for work in tech**, in Capão da Canoa, Brazil, or remote. Message me on [LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-montagner-704aa92b5/?locale=en-US).
 
-## Projects
+## What each chip does
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/4Kwko/youtube-shorts-poster/blob/main/docs/README.en.md"><img src="../assets/signalcut.png" width="100%" alt="SignalCut" /></a>
+- **U1 · [SignalCut](https://github.com/4Kwko/youtube-shorts-poster/blob/main/docs/README.en.md)**: Splits videos into captioned vertical clips and keeps the publishing queue. React, Python, FFmpeg and Tauri. In development.
+- **U2 · [AI Stream Editor](https://github.com/4Kwko/ai-stream-editor/blob/main/docs/README.en.md)**: Transcribes long recordings on your own computer and suggests clips to review. React, Python and Whisper. Prototype.
+- **U3 · [Prime Prep Chatbot](https://github.com/4Kwko/primeprep-chatbot/blob/main/docs/README.en.md)**: Answers through menus, registers leads and pauses when a person takes over. Python. [You can try it in the terminal](https://github.com/4Kwko/primeprep-chatbot/blob/main/docs/README.en.md#try-the-conversation-locally).
+- **U4 · [Gifted](../case-studies/whatsapp-purchases.md#english)**: Uses AI to turn a WhatsApp voice note or text into a spreadsheet row. A freelance craftswoman has used it. Prototype, closed source.
 
-Splits videos into captioned vertical clips and keeps a queue for YouTube Shorts. It runs on your computer.
+There is also the [Prime Prep website](https://github.com/4Kwko/primeprep-website#english), in Next.js, with a tool that points each student to the right military exam.
 
-**In development** · [Code](https://github.com/4Kwko/youtube-shorts-poster/blob/main/docs/README.en.md) · [Running it](https://github.com/4Kwko/youtube-shorts-poster/blob/main/docs/README.en.md#running-it)
+## Studying now
 
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/4Kwko/ai-stream-editor/blob/main/docs/README.en.md"><img src="../assets/ai-stream-editor.png" width="100%" alt="AI Stream Editor" /></a>
+- **Systems Analysis and Development**, at PUCRS, expected completion in 2028. Before that I completed 1,040 hours of Computer Science at UFN
+- **Algorithms** in [C](https://github.com/4Kwko/Leetcodechallenges#english) and [C++](https://github.com/4Kwko/cpp#english)
 
-Watches a Twitch channel, transcribes past streams and suggests clips to review.
+## What I work with
 
-**Prototype**, not yet tested on a real stream · [Code](https://github.com/4Kwko/ai-stream-editor/blob/main/docs/README.en.md)
+`Python` `TypeScript` `React` `Next.js` `SQL` `FFmpeg` `Whisper` `OpenAI API` `Google Sheets API` `Claude Code` `Codex`
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/4Kwko/primeprep-chatbot/blob/main/docs/README.en.md"><img src="../assets/chatbot-prime-prep.png" width="100%" alt="Prime Prep chatbot" /></a>
-
-Answers on Instagram through menus, registers leads and pauses when a person takes over the conversation.
-
-[Code](https://github.com/4Kwko/primeprep-chatbot/blob/main/docs/README.en.md) · [Try it without Instagram](https://github.com/4Kwko/primeprep-chatbot/blob/main/docs/README.en.md#try-the-conversation-locally)
-
-</td>
-<td width="50%" valign="top">
-<a href="../case-studies/whatsapp-purchases.md#english"><img src="../assets/gifted-en.png" width="100%" alt="Gifted" /></a>
-
-Logs purchases in Google Sheets from a text or voice note sent on WhatsApp. A freelance craftswoman has used it.
-
-**Prototype**, closed source · [How it works](../case-studies/whatsapp-purchases.md#english)
-
-</td>
-</tr>
-</table>
-
-I also built the [Prime Prep website](https://github.com/4Kwko/primeprep-website#english), for a military exam prep course I co-founded, now on hold. The site was finished but never deployed.
-
-## More about me
-
-- **I use:** Python, React, TypeScript, SQL, FFmpeg and the OpenAI, Google Sheets and Instagram APIs. I code with Claude Code and Codex
-- **English:** ECPE (C2) and MET (C1)
-- **Degree in progress:** Systems Analysis and Development, at PUCRS
-- **Studying now:** algorithms in [C](https://github.com/4Kwko/Leetcodechallenges#english) and [C++](https://github.com/4Kwko/cpp#english)
+<sub>Outside of code, I teach English (ECPE C2) and have a <a href="https://www.tiktok.com/@joao.montagner">TikTok</a> channel. The board at the top is an SVG drawn by <a href="../scripts/board.py">a Python script</a>, animated with CSS only.</sub>
