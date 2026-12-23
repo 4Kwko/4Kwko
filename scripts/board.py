@@ -234,16 +234,17 @@ def base(lang, t):
             b += via(x + off, 44, 8)
     b += text(t["study"], 66, 118, 54, GOLD, TITLE)
     # pentes de memoria: o que esta em estudo
-    x = 66
+    x, gap = 66, 18
+    pad = (868 - 2 * gap - sum(width(s, 26, LABEL) for s in t["study_items"])) / 3
     for i, s in enumerate(t["study_items"]):
-        w = round(width(s, 27, LABEL)) + 56
+        w = round(width(s, 26, LABEL) + pad)
         b += rect(x, 146, w, 62, CHIP, 6)
         n = int((w - 20) // 14)
         for k in range(n):
             b += rect(round(x + (w - n * 14) / 2 + k * 14 + 2, 1), 200, 9, 16, GOLD, 1)
-        b += text(s, x + w / 2, 184, 27, SILK, LABEL, "middle")
+        b += text(s, x + w / 2, 184, 26, SILK, LABEL, "middle")
         b += rect(x + 12, 156, 8, 8, "#6BE38B", 4, f'class="led" style="animation-delay:{i*.4}s"')
-        x += w + 22
+        x += w + gap
     # componentes: ferramentas
     x = 1000 - 66
     b += text(t["place"], 934, 104, 20, SILK, LABEL, "end") + text("PLACA JM  REV 2026" if lang == "pt" else "JM BOARD  REV 2026", 934, 76, 20, SILK, LABEL, "end")
@@ -259,17 +260,17 @@ def base(lang, t):
 
 T = {
     "pt": dict(cpu="AUTOMAÇÃO E IA", tag="Ferramentas com Python, React e IA",
-               alt="Placa de circuito azul de João Montagner, com ferramentas em Python, React e IA. Os chips são SignalCut, AI Stream Editor, Chatbot Prime Prep e Gifted. Estudando agora: ADS na PUCRS, algoritmos em C e em C++.",
-               study="Estudando agora", study_items=["ADS na PUCRS", "Algoritmos em C", "Algoritmos em C++"],
+               alt="Placa de circuito azul de João Montagner, com ferramentas em Python, React e IA. Os chips são SignalCut, AI Stream Editor, Chatbot Prime Prep e Gifted. Estudando agora: ADS na PUCRS, programação competitiva e suporte técnico N1 e N2.",
+               study="Estudando agora", study_items=["ADS na PUCRS", "Programação competitiva", "Suporte N1 e N2"],
                place="FEITA EM SÃO GABRIEL, RS",
-               dev="EM DESENVOLVIMENTO", proto="PROTÓTIPO", bot="TESTE SEM INSTAGRAM", chat="Chatbot Prime Prep",
+               live="EM USO", proto="PROTÓTIPO", bot="RODA NO INSTAGRAM", chat="Chatbot Prime Prep",
                talk=["oi", "Como posso ajudar?", "Concursos", "Valores", "Matrícula"],
                sheet=["Produto", "Preço", "Data", "Folha A4", "R$ 30", "23/12"]),
     "en": dict(cpu="AUTOMATION, AI", tag="Tools built with Python, React and AI",
-               alt="Blue circuit board by João Montagner, with tools built in Python, React and AI. The chips are SignalCut, AI Stream Editor, Prime Prep Chatbot and Gifted. Studying now: PUCRS degree, algorithms in C and in C++.",
-               study="Studying now", study_items=["PUCRS degree", "Algorithms in C", "Algorithms in C++"],
+               alt="Blue circuit board by João Montagner, with tools built in Python, React and AI. The chips are SignalCut, AI Stream Editor, Prime Prep Chatbot and Gifted. Studying now: PUCRS degree, competitive programming and level 1 and 2 IT support.",
+               study="Studying now", study_items=["PUCRS degree", "Competitive programming", "IT support L1/L2"],
                place="MADE IN SÃO GABRIEL, BRAZIL",
-               dev="IN DEVELOPMENT", proto="PROTOTYPE", bot="RUNS WITHOUT INSTAGRAM", chat="Prime Prep Chatbot",
+               live="IN USE", proto="PROTOTYPE", bot="RUNS ON INSTAGRAM", chat="Prime Prep Chatbot",
                talk=["hi", "How can I help?", "Exams", "Prices", "Enroll"],
                sheet=["Product", "Price", "Date", "A4 paper", "R$ 30", "Dec 23"]),
 }
@@ -277,8 +278,8 @@ T = {
 for lang, t in T.items():
     board(lang, t["alt"], [
         (0, 0, hero(t)),
-        (0, 456, module("U1", "SignalCut", t["dev"], scr_signalcut(), 1.2)),
-        (500, 456, module("U2", "AI Stream Editor", t["proto"], scr_stream(), 1.6)),
+        (0, 456, module("U1", "SignalCut", t["live"], scr_signalcut(), 1.2)),
+        (500, 456, module("U2", "AI Stream Editor", t["live"], scr_stream(), 1.6)),
         (0, 828, module("U3", t["chat"], t["bot"], scr_chat(t["talk"]), 2)),
         (500, 828, module("U4", "Gifted", t["proto"], scr_gifted(t["sheet"]), 2.4)),
         (0, 1200, base(lang, t)),
