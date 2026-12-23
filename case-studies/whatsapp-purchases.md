@@ -1,4 +1,4 @@
-<img src="../assets/gifted.svg" width="420" alt="Gifted" />
+<img src="../assets/gifted.png" width="560" alt="Exemplo do Gifted: a frase “Comprei um pacote de folha A4 por 30 reais” vira uma linha de planilha com produto, preço e data." />
 
 # Gifted: registro de compras pelo WhatsApp
 
