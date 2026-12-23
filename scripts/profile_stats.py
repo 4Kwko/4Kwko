@@ -1,7 +1,7 @@
 """Build the profile statistics cards from the public GitHub API.
 
-Writes assets/stats-{pt,en}-{dark,light}.svg and keeps assets/stats.svg
-(Portuguese, dark) for links made before the themed versions existed.
+Writes assets/stats-{pt,en}.svg and keeps assets/stats.svg (Portuguese)
+for links made before the English version existed.
 The profile repository itself is left out of the counts.
 """
 
@@ -12,7 +12,11 @@ from html import escape
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from theme import FONT, THEMES
+FONT = "'Schibsted Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif"
+# Same palette as the banner and the project cards.
+BG, TEXT, ACCENT, MUTED = "#1B1C1E", "#FFFFFF", "#FFC93C", "#B9BBC0"
+LINE, PANEL = "#3A3C40", "#26282B"
+SERIES = ["#FFC93C", "#1F55D6", "#FFFFFF", "#8A8D93", "#5A5D63"]
 
 LOGIN = "4Kwko"
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
@@ -72,8 +76,8 @@ def collect() -> dict:
     }
 
 
-def card(data: dict, lang: str, theme: str) -> str:
-    c, t = COPY[lang], THEMES[theme]
+def card(data: dict, lang: str) -> str:
+    c = COPY[lang]
     d = data["date"]
     langs = ", ".join(f"{name} {count}" for name, count in data["languages"])
     desc = c["desc"].format(repos=data["numbers"][0], recent=data["numbers"][1],
@@ -86,34 +90,36 @@ def card(data: dict, lang: str, theme: str) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(c["title"])}</title>',
         f'<desc id="desc">{escape(desc)}</desc>',
-        f'<rect width="960" height="{height}" rx="16" fill="{t["bg"]}"/>',
-        f'<g font-family="{FONT}" fill="{t["text"]}">',
+        f'<rect width="960" height="{height}" fill="{BG}"/>',
+        f'<g font-family="{FONT}" fill="{TEXT}">',
         f'<text x="40" y="48" font-size="22">{escape(c["heading"])}</text>',
-        f'<text x="920" y="48" text-anchor="end" fill="{t["muted"]}" font-size="18">{escape(c["updated"].format(d=d))}</text>',
+        f'<text x="920" y="48" text-anchor="end" fill="{MUTED}" font-size="18">{escape(c["updated"].format(d=d))}</text>',
     ]
     for index, (number, label) in enumerate(zip(data["numbers"], c["labels"])):
         x = 40 + index * 300
-        parts.append(f'<text x="{x}" y="112" font-size="46" font-weight="700">{number}</text>')
-        parts.append(f'<text x="{x}" y="142" fill="{t["muted"]}" font-size="19">{escape(label)}</text>')
-    parts.append(f'<text x="40" y="184" fill="{t["muted"]}" font-size="16">{escape(c["bar"])}</text>')
+        parts.append(f'<text x="{x}" y="112" font-size="46" font-weight="700" fill="{ACCENT}">{number}</text>')
+        parts.append(f'<text x="{x}" y="142" fill="{MUTED}" font-size="19">{escape(label)}</text>')
+    parts.append(f'<text x="40" y="184" fill="{MUTED}" font-size="16">{escape(c["bar"])}</text>')
     total = sum(count for _, count in data["languages"]) or 1
     position = 40.0
     for index, (name, count) in enumerate(data["languages"]):
-        color = t["series"][index]
+        color = SERIES[index]
         width = 880 * count / total
         parts.append(f'<rect x="{position:.1f}" y="198" width="{max(width - 3, 1):.1f}" height="12" rx="3" fill="{color}"/>')
-        parts.append(f'<text x="{40 + index * 176}" y="242" font-size="18" fill="{color}">{escape(name)} {count}</text>')
+        x = 40 + index * 176
+        parts.append(f'<circle cx="{x + 6}" cy="236" r="6" fill="{color}"/>')
+        parts.append(f'<text x="{x + 20}" y="242" font-size="18">{escape(name)} {count}</text>')
         position += width
     if latest:
-        parts.append(f'<line x1="40" x2="920" y1="267" y2="267" stroke="{t["line"]}"/>')
+        parts.append(f'<line x1="40" x2="920" y1="267" y2="267" stroke="{LINE}"/>')
         parts.append(f'<text x="40" y="307" font-size="22">{escape(c["latest"])}</text>')
     for index, (name, day) in enumerate(latest):
         y = 326 + index * 45
         label = name if len(name) <= 52 else f"{name[:49]}..."
-        parts.append(f'<rect x="40" y="{y}" width="880" height="37" rx="5" fill="{t["panel"]}"/>')
-        parts.append(f'<circle cx="59" cy="{y + 19}" r="4" fill="{t["series"][0]}"/>')
+        parts.append(f'<rect x="40" y="{y}" width="880" height="37" rx="5" fill="{PANEL}"/>')
+        parts.append(f'<circle cx="59" cy="{y + 19}" r="4" fill="{ACCENT}"/>')
         parts.append(f'<text x="75" y="{y + 25}" font-size="21">{escape(label)}</text>')
-        parts.append(f'<text x="903" y="{y + 25}" text-anchor="end" font-size="19" fill="{t["muted"]}">{day}</text>')
+        parts.append(f'<text x="903" y="{y + 25}" text-anchor="end" font-size="19" fill="{MUTED}">{day}</text>')
     parts.append("</g></svg>")
     return "\n".join(parts) + "\n"
 
@@ -121,7 +127,6 @@ def card(data: dict, lang: str, theme: str) -> str:
 if __name__ == "__main__":
     data = collect()
     for lang in COPY:
-        for theme in THEMES:
-            (ASSETS / f"stats-{lang}-{theme}.svg").write_text(card(data, lang, theme), encoding="utf-8")
-    (ASSETS / "stats.svg").write_text(card(data, "pt", "dark"), encoding="utf-8")
+        (ASSETS / f"stats-{lang}.svg").write_text(card(data, lang), encoding="utf-8")
+    (ASSETS / "stats.svg").write_text(card(data, "pt"), encoding="utf-8")
     print("Updated public profile statistics.")

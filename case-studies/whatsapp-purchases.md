@@ -1,16 +1,18 @@
-# Registro de compras pelo WhatsApp
+<img src="../assets/gifted.svg" width="420" alt="Gifted" />
 
-[Voltar ao perfil](../README.md)
+# Gifted: registro de compras pelo WhatsApp
+
+**Português** · [English](#english) · [Voltar ao perfil](../README.md)
+
+O Gifted registra compras numa planilha do Google Sheets a partir de uma mensagem ou de um áudio no WhatsApp. É um protótipo, e uma artesã autônoma já usou.
 
 ## O problema
 
-Uma empresa usava uma planilha do Excel para preencher produto, preço e data de compra e somar o custo total. O registro exigia inserir cada coluna manualmente.
+Anotar compra em planilha pede produto, preço e data, uma coluna de cada vez.
 
-Desenvolvi uma integração para que a equipe pudesse registrar compras no ambiente em que já se comunicava: um grupo do WhatsApp.
+## Como funciona
 
-## Como funcionava
-
-O funcionário enviava uma mensagem livre ou um áudio, por exemplo: “Comprei um pacote de folha A4 por 30 reais”. Esse é um exemplo ilustrativo, sem dados de compras reais.
+A pessoa manda uma frase comum, escrita ou falada, como “Comprei um pacote de folha A4 por 30 reais”. O exemplo é inventado.
 
 ```mermaid
 flowchart TD
@@ -21,28 +23,23 @@ flowchart TD
     D --> E[Script organiza os campos]
     E --> F[Registro no Google Sheets]
     F --> G[Identificador por compra]
-    G --> H[Consulta e administração dos registros]
 ```
 
-As mensagens continuavam no grupo, enquanto a planilha compartilhada concentrava os registros estruturados.
+Cada compra recebe um identificador, usado para encontrar ou apagar um registro. Quem registra só pode registrar. Quem administra também pode excluir compras e limpar o histórico.
 
-## Permissões e manutenção do histórico
+Feito com Python, JavaScript, OpenAI e a API do Google Sheets.
 
-| Perfil | Operações |
-| --- | --- |
-| Funcionário | Registrar compras. |
-| Administrador | Registrar, excluir compras pelo identificador e limpar o histórico. |
+## O que ainda não existe
 
-Os identificadores permitiam localizar uma compra específica quando fosse necessário corrigir um problema, sem depender apenas de procurar a mensagem na conversa.
+- O código não é público.
+- Não medi quanto tempo o Gifted economiza nem quantos erros evita.
 
-## Minha participação
+Para ver um projeto com código aberto e demonstração, abre o [chatbot da Prime Prep](https://github.com/4Kwko/primeprep-chatbot).
 
-Desenvolvi a integração e os scripts usando Python, JavaScript, OpenAI e a API do Google Sheets. A empresa chegou a utilizar a solução. O objetivo era facilitar o registro e manter um histórico acessível à equipe.
+## English
 
-## O que está disponível
+Gifted logs purchases in a Google Sheets spreadsheet from a WhatsApp message or voice note. It is a prototype, and a freelance craftswoman has used it.
 
-O código não foi publicado no GitHub. Na época, eu ainda não tinha uma organização adequada dos repositórios e não tenho uma versão pública para compartilhar aqui.
+You send an ordinary sentence, typed or spoken, such as “I bought a pack of A4 paper for 30 reais”. OpenAI transcribes the voice notes, a script extracts product, price and date, and the purchase goes to the spreadsheet with its own ID. Regular users can only add purchases. Admins can also delete them and clear the history.
 
-Este documento é uma descrição retrospectiva do projeto, não uma demonstração executável nem uma reconstrução do código original. Não há métricas medidas de redução de tempo, custos ou erros publicadas.
-
-Para examinar um projeto com código e demonstração local, veja o [chatbot da Prime Prep](https://github.com/4Kwko/primeprep-chatbot). São projetos distintos: o chatbot do Instagram não transcreve áudio nem registra compras no Google Sheets.
+Built with Python, JavaScript, OpenAI and the Google Sheets API. The code is not public, and I have not measured how much time it saves.

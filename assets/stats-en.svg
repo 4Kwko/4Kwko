@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 479" role="img" aria-labelledby="title desc">
+<title id="title">João Montagner&#x27;s public GitHub activity</title>
+<desc id="desc">17 public repositories, 8 updated in the last 90 days, account created in 2023. Main language per repository: Python 4, C++ 1, C 1, HTML 1, TypeScript 1. Public GitHub API data from 2026-12-22. Recent updates: cdia-fase1-evasao-estudantes (2026-11-20), primeprep-website (2026-11-10), Leetcodechallenges (2026-11-10).</desc>
+<rect width="960" height="479" fill="#1B1C1E"/>
+<g font-family="'Schibsted Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#FFFFFF">
+<text x="40" y="48" font-size="22">GitHub at a glance</text>
+<text x="920" y="48" text-anchor="end" fill="#B9BBC0" font-size="18">Updated 2026-12-22</text>
+<text x="40" y="112" font-size="46" font-weight="700" fill="#FFC93C">17</text>
+<text x="40" y="142" fill="#B9BBC0" font-size="19">public repositories</text>
+<text x="340" y="112" font-size="46" font-weight="700" fill="#FFC93C">8</text>
+<text x="340" y="142" fill="#B9BBC0" font-size="19">updated in 90 days</text>
+<text x="640" y="112" font-size="46" font-weight="700" fill="#FFC93C">2023</text>
+<text x="640" y="142" fill="#B9BBC0" font-size="19">first year on GitHub</text>
+<text x="40" y="184" fill="#B9BBC0" font-size="16">Main language per repository (counts repositories, not lines of code)</text>
+<rect x="40.0" y="198" width="437.0" height="12" rx="3" fill="#FFC93C"/>
+<circle cx="46" cy="236" r="6" fill="#FFC93C"/>
+<text x="60" y="242" font-size="18">Python 4</text>
+<rect x="480.0" y="198" width="107.0" height="12" rx="3" fill="#1F55D6"/>
+<circle cx="222" cy="236" r="6" fill="#1F55D6"/>
+<text x="236" y="242" font-size="18">C++ 1</text>
+<rect x="590.0" y="198" width="107.0" height="12" rx="3" fill="#FFFFFF"/>
+<circle cx="398" cy="236" r="6" fill="#FFFFFF"/>
+<text x="412" y="242" font-size="18">C 1</text>
+<rect x="700.0" y="198" width="107.0" height="12" rx="3" fill="#8A8D93"/>
+<circle cx="574" cy="236" r="6" fill="#8A8D93"/>
+<text x="588" y="242" font-size="18">HTML 1</text>
+<rect x="810.0" y="198" width="107.0" height="12" rx="3" fill="#5A5D63"/>
+<circle cx="750" cy="236" r="6" fill="#5A5D63"/>
+<text x="764" y="242" font-size="18">TypeScript 1</text>
+<line x1="40" x2="920" y1="267" y2="267" stroke="#3A3C40"/>
+<text x="40" y="307" font-size="22">Recent updates</text>
+<rect x="40" y="326" width="880" height="37" rx="5" fill="#26282B"/>
+<circle cx="59" cy="345" r="4" fill="#FFC93C"/>
+<text x="75" y="351" font-size="21">cdia-fase1-evasao-estudantes</text>
+<text x="903" y="351" text-anchor="end" font-size="19" fill="#B9BBC0">2026-11-20</text>
+<rect x="40" y="371" width="880" height="37" rx="5" fill="#26282B"/>
+<circle cx="59" cy="390" r="4" fill="#FFC93C"/>
+<text x="75" y="396" font-size="21">primeprep-website</text>
+<text x="903" y="396" text-anchor="end" font-size="19" fill="#B9BBC0">2026-11-10</text>
+<rect x="40" y="416" width="880" height="37" rx="5" fill="#26282B"/>
+<circle cx="59" cy="435" r="4" fill="#FFC93C"/>
+<text x="75" y="441" font-size="21">Leetcodechallenges</text>
+<text x="903" y="441" text-anchor="end" font-size="19" fill="#B9BBC0">2026-11-10</text>
+</g></svg>

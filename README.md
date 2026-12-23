@@ -1,86 +1,65 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-pt-dark.svg" />
-  <img src="assets/banner-pt-light.svg" width="100%" alt="João Montagner — sistemas, automações e integrações. Um sinal percorre três etapas: evento, automação e dados." />
-</picture>
+<img src="assets/banner-pt.svg" width="100%" alt="Vídeo, inglês C2 e automação" />
 
 <p align="center">
 <a href="https://www.linkedin.com/in/jo%C3%A3o-montagner-704aa92b5/">LinkedIn</a> ·
+<a href="https://www.tiktok.com/@joao.montagner">TikTok</a> ·
 <a href="docs/README.en.md">Read in English</a>
 </p>
 
-Sou o João. Estudo **Análise e Desenvolvimento de Sistemas na PUCRS** e dou aulas de inglês na Fisk. Quando pego um problema novo, gosto de entender como ele é resolvido hoje, estudar o que preciso e montar um plano antes de começar a programar.
+Sou o João. Faço vídeos de humor no TikTok para 145 mil seguidores, dou aula de inglês e crio automações com Python e IA.
 
-Na tecnologia, meu foco é **backend, automação e integrações**. Trabalho principalmente com Python, APIs e SQL e busco vagas e projetos de desenvolvimento, de preferência remotos.
+Quando pego um problema novo, gosto de ver como as pessoas lidam com ele hoje. Depois monto a ferramenta. Os dois primeiros projetos aqui de baixo nasceram dos vídeos que eu faço.
 
-## O que estou construindo
+## Projetos
 
-### 🎬 SignalCut
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/4Kwko/youtube-shorts-poster"><img src="assets/signalcut.svg" width="100%" alt="SignalCut" /></a>
 
-[![Verificações automáticas · SignalCut](https://github.com/4Kwko/youtube-shorts-poster/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/4Kwko/youtube-shorts-poster/actions/workflows/ci.yml?query=branch%3Amain)
+Divide vídeos em clipes verticais com legenda e organiza a fila para o YouTube Shorts. Roda no computador.
 
-<a href="https://github.com/4Kwko/youtube-shorts-poster"><img src="assets/signalcut.png" width="560" alt="SignalCut: do vídeo ao YouTube Shorts em quatro etapas — importar, transcrever, legendar e renderizar." /></a>
+**Em desenvolvimento** · [Código](https://github.com/4Kwko/youtube-shorts-poster) · [Como executar](https://github.com/4Kwko/youtube-shorts-poster#executar)
 
-Aplicativo desktop que transforma vídeos em clipes verticais com legenda: importa por URL ou arquivo, transcreve no próprio computador, renderiza em 1080×1920 e mantém uma fila de publicação para o YouTube Shorts.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/4Kwko/ai-stream-editor"><img src="assets/ai-stream-editor.svg" width="100%" alt="AI Stream Editor" /></a>
 
-**Python · FastAPI · SQLAlchemy · React · TypeScript · Tauri · FFmpeg**
+Acompanha um canal da Twitch, transcreve as lives gravadas e sugere cortes para revisar.
 
-[Código](https://github.com/4Kwko/youtube-shorts-poster) · [Arquitetura](https://github.com/4Kwko/youtube-shorts-poster#como-funciona) · [Backend](https://github.com/4Kwko/youtube-shorts-poster/tree/main/backend/app) · [Testes](https://github.com/4Kwko/youtube-shorts-poster#testes-e-verificação) · [Como executar](https://github.com/4Kwko/youtube-shorts-poster#executar)
+**Protótipo**, ainda não testado com uma live real · [Código](https://github.com/4Kwko/ai-stream-editor)
 
-### 📺 AI Stream Editor
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/4Kwko/primeprep-chatbot"><img src="assets/chatbot-prime-prep.svg" width="100%" alt="Chatbot Prime Prep" /></a>
 
-[![Verificações automáticas · AI Stream Editor](https://github.com/4Kwko/ai-stream-editor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/4Kwko/ai-stream-editor/actions/workflows/ci.yml?query=branch%3Amain)
+Atende no Instagram por menus, cadastra interessados e pausa quando uma pessoa assume a conversa.
 
-<a href="https://github.com/4Kwko/ai-stream-editor"><img src="assets/ai-stream-editor.png" width="560" alt="AI Stream Editor: VOD, transcrição, cortes e avaliação." /></a>
+[Código](https://github.com/4Kwko/primeprep-chatbot) · [Testar sem Instagram](https://github.com/4Kwko/primeprep-chatbot#teste-o-fluxo-sem-instagram)
 
-Automação local que acompanha um canal da Twitch, baixa os VODs novos e gera cortes com legenda para uma galeria de avaliação. A seleção dos trechos é heurística e ainda não foi validada com lives reais.
+</td>
+<td width="50%" valign="top">
+<a href="case-studies/whatsapp-purchases.md"><img src="assets/gifted.svg" width="100%" alt="Gifted" /></a>
 
-**Python · FastAPI · faster-whisper · FFmpeg · SQLite · React · TypeScript**
+Registra compras no Google Sheets a partir de um texto ou áudio mandado no WhatsApp. Uma artesã autônoma já usou.
 
-[Código](https://github.com/4Kwko/ai-stream-editor) · [Arquitetura](https://github.com/4Kwko/ai-stream-editor#como-funciona) · [Backend](https://github.com/4Kwko/ai-stream-editor/tree/main/backend/ai_stream_editor) · [Decisões](https://github.com/4Kwko/ai-stream-editor/tree/main/docs/decisions) · [Contrato HTTP](https://github.com/4Kwko/ai-stream-editor/blob/main/docs/coordination/integration-contract.md)
+**Protótipo**, com código fechado · [Como funciona](case-studies/whatsapp-purchases.md)
 
-Os dois estão em desenvolvimento e têm testes automatizados. Os READMEs mostram o que foi verificado e o que ainda falta validar. Criar vídeos foi o que me levou a escrever essas ferramentas.
+</td>
+</tr>
+</table>
 
-### 🎓 Prime Prep: site e chatbot
+Também fiz o [site da Prime Prep](https://github.com/4Kwko/primeprep-website), preparatório militar que cofundei e que está em pausa. O site ficou pronto e não chegou a ser publicado.
 
-[![Verificações automáticas · Site da Prime Prep](https://github.com/4Kwko/primeprep-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/4Kwko/primeprep-website/actions/workflows/ci.yml?query=branch%3Amain) [![Verificações automáticas · Chatbot da Prime Prep](https://github.com/4Kwko/primeprep-chatbot/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/4Kwko/primeprep-chatbot/actions/workflows/checks.yml?query=branch%3Amain)
+## Mais sobre mim
 
-Para a Prime Prep, curso preparatório militar que fundei e que está em pausa, desenvolvi:
+- **Uso:** Python, React, TypeScript, SQL, FFmpeg e as APIs da OpenAI, do Google Sheets e do Instagram
+- **Inglês:** ECPE (C2) e MET (C1)
+- **Curso:** Análise e Desenvolvimento de Sistemas, na PUCRS
+- **Estudo agora:** algoritmos em [C](https://github.com/4Kwko/Leetcodechallenges) e [C++](https://github.com/4Kwko/cpp)
 
-- **Site institucional** estático, com diagnóstico de concurso calculado no navegador, 173 testes e suporte a movimento reduzido, alto contraste e impressão. Nunca foi publicado em um domínio. **Next.js · React · TypeScript** · [Código](https://github.com/4Kwko/primeprep-website)
-- **Chatbot de atendimento no Instagram**, com menus, cadastro de interessados e pausa para atendimento humano. **Python · FastAPI · SQLite** · [Código](https://github.com/4Kwko/primeprep-chatbot) · [Testar sem Instagram](https://github.com/4Kwko/primeprep-chatbot#teste-o-fluxo-sem-instagram)
+Procuro trabalho em Capão da Canoa ou remoto, com conteúdo, inglês ou automação. Me chama no [LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-montagner-704aa92b5/).
 
-### 🔗 Uma integração usada por uma empresa
-
-Transformei mensagens e áudios de compras no WhatsApp em registros no Google Sheets, com identificadores e permissões para funcionários e administradores. O código não é público. **Python · JavaScript · OpenAI · Google Sheets API** · [Estudo de caso](case-studies/whatsapp-purchases.md)
-
-## Estudando agora
-
-Algoritmos e estruturas de dados em C e C++, resolvendo problemas do LeetCode ([C](https://github.com/4Kwko/Leetcodechallenges) · [C++](https://github.com/4Kwko/cpp)). É um estudo no começo, com interesse em programação competitiva.
-
-## Ferramentas que uso
-
-<p>
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python" />
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" />
-<img src="https://img.shields.io/badge/React-20232A?style=flat-square&amp;logo=react&amp;logoColor=61DAFB" alt="React" />
-<img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&amp;logo=fastapi&amp;logoColor=white" alt="FastAPI" />
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&amp;logo=mysql&amp;logoColor=white" alt="MySQL" />
-<img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&amp;logo=sqlite&amp;logoColor=white" alt="SQLite" />
-<img src="https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&amp;logo=supabase&amp;logoColor=111b27" alt="Supabase" />
-</p>
-
-## Atividade por aqui
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-pt-dark.svg" />
-  <img src="assets/stats-pt-light.svg" width="100%" alt="Painel de atividade do GitHub com estatísticas, linguagens e os três repositórios públicos atualizados mais recentemente." />
-</picture>
-
-[Ver os repositórios por ordem de atualização](https://github.com/4Kwko?tab=repositories&sort=updated)
-
-<details>
-<summary>Um pouco mais sobre mim</summary>
-
-Tenho certificações de inglês ECPE C2 e MET C1 e já traduzi artigos científicos. Também produzo vídeos para TikTok e Instagram.
-
-</details>
+<a href="https://github.com/4Kwko?tab=repositories&sort=updated"><img src="assets/stats-pt.svg" width="100%" alt="Painel com o número de repositórios públicos, as linguagens principais e as atualizações mais recentes." /></a>
