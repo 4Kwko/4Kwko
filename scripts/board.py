@@ -1,4 +1,4 @@
-"""Desenha a placa de circuito do perfil em SVG, uma peca por arquivo.
+"""Desenha a placa de circuito do perfil em SVG, uma imagem por idioma.
 
 Uso: python scripts/board.py PASTA_DAS_FONTES PASTA_DE_SAIDA
 Fontes (Google Fonts): Sansita-BlackItalic.ttf e SchibstedGrotesk-SemiBold.ttf.
@@ -81,18 +81,24 @@ def pop(delay, body):
     return f'<g class="pop" style="animation-delay:{delay}s">{body}</g>'
 
 
-def svg(name, w, h, title, body, shape=None):
-    shape = shape or rect(0, 0, w, h, "#fff")
+def board(lang, title, tiles):
+    """Junta as pecas (x, y, desenho) numa imagem so e recorta o contorno da placa."""
+    W, H, E = 1000, 1530, 1450  # E: onde acaba a placa e comecam os contatos
+    holes = "".join(f'<circle cx="{x}" cy="34" r="12" fill="#000"/>' for x in (34, 966))
+    holes += f'<rect x="606" y="{E+26}" width="24" height="60" rx="4" fill="#000"/>'
+    outline = (f'<path d="M0 28Q0 0 28 0H{W-28}Q{W} 0 {W} 28V{E-28}Q{W} {E} {W-28} {E}H924V{H-6}Q924 {H} 918 {H}'
+               f'H82Q76 {H} 76 {H-6}V{E}H28Q0 {E} 0 {E-28}Z" fill="#fff"/>')
+    parts = "".join(f'<g transform="translate({x} {y})">{body}</g>' for x, y, body in tiles)
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{name}.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">'
+    (OUT / f"board-{lang}.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img">'
         f"<title>{title}</title><style>{CSS}</style>"
-        f'<mask id="m"><rect width="{w}" height="{h}" fill="#000"/>{shape}</mask>'
-        f'<g mask="url(#m)">{rect(0, 0, w, h, MASK)}{body}</g></svg>', encoding="utf-8")
+        f'<mask id="m"><rect width="{W}" height="{H}" fill="#000"/>{outline}{holes}</mask>'
+        f'<g mask="url(#m)">{rect(0, 0, W, H, MASK)}{parts}</g></svg>', encoding="utf-8")
 
 
 # ---------------------------------------------------------------- topo
-def hero(lang, t):
+def hero(t):
     W, H = 1000, 456
     b = ""
     cx, cy, s = 706, 92, 208
@@ -127,16 +133,13 @@ def hero(lang, t):
         b += rect(420 + i * 34, 142, 20, 34, "#fff", 4, f'class="led" style="animation-delay:{i*.5}s"')
         b += rect(420 + i * 34, 138, 20, 7, GOLD, 2) + rect(420 + i * 34, 173, 20, 7, GOLD, 2)
     b += text("D1", 421, 200, 15) + text("D2", 455, 200, 15) + text("D3", 489, 200, 15)
-    holes = ""
     for x, y in ((34, 34), (966, 34)):
         b += f'<circle cx="{x}" cy="{y}" r="22" fill="{GOLD}"/>'
-        holes += f'<circle cx="{x}" cy="{y}" r="12" fill="#000"/>'
-    shape = f'<path d="M0 {H}V28Q0 0 28 0H{W-28}Q{W} 0 {W} 28V{H}Z" fill="#fff"/>{holes}'
-    svg(f"topo-{lang}", W, H, t["hero_alt"], b, shape)
+    return b
 
 
 # ---------------------------------------------------------------- chips
-def module(name, lang, ref, title, status, screen, alt, phase):
+def module(ref, title, status, screen, phase):
     W, H = 500, 372
     x, y, w, h = 44, 34, 412, 272
     b = ""
@@ -155,7 +158,7 @@ def module(name, lang, ref, title, status, screen, alt, phase):
         size -= 1
     b += text(title, x + w / 2, y + 240, size, GOLD, TITLE, "middle")
     b += text(ref, 46, 346, 22) + text(status, 454, 346, 22, SILK, LABEL, "end")
-    svg(f"{name}-{lang}", W, H, alt, b)
+    return b
 
 
 def scr_signalcut():
@@ -251,36 +254,32 @@ def base(lang, t):
             b += rect(x0, 262, 20, 68, GOLD, 3)
             b += line([(x0 + 10, 262), (x0 + 10, 244)], None, 4)
         x0 += 30
-    holes = '<rect x="606" y="276" width="24" height="60" rx="4" fill="#000"/>'
-    shape = f'<path d="M0 0H{W}V222Q{W} 250 {W-28} 250H924V{H-6}Q924 {H} 918 {H}H82Q76 {H} 76 {H-6}V250H28Q0 250 0 222Z" fill="#fff"/>{holes}'
-    svg(f"base-{lang}", W, H, t["base_alt"], b, shape)
+    return b
 
 
 T = {
     "pt": dict(cpu="AUTOMAÇÃO E IA", tag="Ferramentas com Python, React e IA",
-               hero_alt="João Montagner. Ferramentas com Python, React e IA. Desenho de uma placa de circuito azul com um processador escrito JM.",
+               alt="Placa de circuito azul de João Montagner, com ferramentas em Python, React e IA. Os chips são SignalCut, AI Stream Editor, Chatbot Prime Prep e Gifted. Estudando agora: ADS na PUCRS, algoritmos em C e em C++.",
                study="Estudando agora", study_items=["ADS na PUCRS", "Algoritmos em C", "Algoritmos em C++"],
-               place="FEITA EM SÃO GABRIEL, RS", base_alt="Estudando agora: ADS na PUCRS, algoritmos em C e algoritmos em C++.",
+               place="FEITA EM SÃO GABRIEL, RS",
                dev="EM DESENVOLVIMENTO", proto="PROTÓTIPO", bot="TESTE SEM INSTAGRAM", chat="Chatbot Prime Prep",
-               alts=["SignalCut: um vídeo largo vira três clipes verticais com legenda.", "AI Stream Editor: trechos de uma onda de áudio são marcados como corte.",
-                     "Chatbot Prime Prep: uma conversa por menus.", "Gifted: um áudio vira uma linha de planilha."],
                talk=["oi", "Como posso ajudar?", "Concursos", "Valores", "Matrícula"],
                sheet=["Produto", "Preço", "Data", "Folha A4", "R$ 30", "23/12"]),
     "en": dict(cpu="AUTOMATION, AI", tag="Tools built with Python, React and AI",
-               hero_alt="João Montagner. Tools built with Python, React and AI. Drawing of a blue circuit board with a processor labelled JM.",
+               alt="Blue circuit board by João Montagner, with tools built in Python, React and AI. The chips are SignalCut, AI Stream Editor, Prime Prep Chatbot and Gifted. Studying now: PUCRS degree, algorithms in C and in C++.",
                study="Studying now", study_items=["PUCRS degree", "Algorithms in C", "Algorithms in C++"],
-               place="MADE IN SÃO GABRIEL, BRAZIL", base_alt="Studying now: systems degree at PUCRS, algorithms in C and algorithms in C++.",
+               place="MADE IN SÃO GABRIEL, BRAZIL",
                dev="IN DEVELOPMENT", proto="PROTOTYPE", bot="RUNS WITHOUT INSTAGRAM", chat="Prime Prep Chatbot",
-               alts=["SignalCut: a wide video becomes three captioned vertical clips.", "AI Stream Editor: parts of an audio wave are marked as clips.",
-                     "Prime Prep chatbot: a menu-based conversation.", "Gifted: a voice note becomes a spreadsheet row."],
                talk=["hi", "How can I help?", "Exams", "Prices", "Enroll"],
                sheet=["Product", "Price", "Date", "A4 paper", "R$ 30", "Dec 23"]),
 }
 
 for lang, t in T.items():
-    hero(lang, t)
-    module("signalcut", lang, "U1", "SignalCut", t["dev"], scr_signalcut(), t["alts"][0], 1.2)
-    module("ai-stream-editor", lang, "U2", "AI Stream Editor", t["proto"], scr_stream(), t["alts"][1], 1.6)
-    module("chatbot", lang, "U3", t["chat"], t["bot"], scr_chat(t["talk"]), t["alts"][2], 2)
-    module("gifted", lang, "U4", "Gifted", t["proto"], scr_gifted(t["sheet"]), t["alts"][3], 2.4)
-    base(lang, t)
+    board(lang, t["alt"], [
+        (0, 0, hero(t)),
+        (0, 456, module("U1", "SignalCut", t["dev"], scr_signalcut(), 1.2)),
+        (500, 456, module("U2", "AI Stream Editor", t["proto"], scr_stream(), 1.6)),
+        (0, 828, module("U3", t["chat"], t["bot"], scr_chat(t["talk"]), 2)),
+        (500, 828, module("U4", "Gifted", t["proto"], scr_gifted(t["sheet"]), 2.4)),
+        (0, 1200, base(lang, t)),
+    ])
